@@ -1,0 +1,180 @@
+import React from 'react';
+
+// KrishiVerse AI - Single-file React prototype component
+// Tailwind CSS utility classes assumed available in the host project.
+// This component is a clickable prototype demonstrating the main screens:
+// - Landing / Farmer Access
+// - Agent App (data collection + camera upload)
+// - Farmer Voice Report (simple mock)
+// - Company Dashboard (KPIs and farmer list)
+// Use this as a starting point for a production app. Replace mocked data with real APIs.
+
+export default function KrishiVerseApp() {
+  const [route, setRoute] = React.useState('landing');
+  const [farmers, setFarmers] = React.useState([
+    { id: 1, name: 'Shivaji Patil', village: 'Muldhara', crop: 'Tomato', status: 'Healthy' },
+    { id: 2, name: 'Sita More', village: 'Wadgaon', crop: 'Soybean', status: 'Pest Risk' },
+    { id: 3, name: 'Ramrao Jadhav', village: 'Khadak', crop: 'Wheat', status: 'Water Stress' }
+  ]);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white p-6 font-sans">
+      <div className="max-w-6xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden">
+        <header className="flex items-center justify-between p-5 border-b">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center text-white font-bold">KV</div>
+            <div>
+              <h1 className="text-xl font-bold">KrishiVerse AI</h1>
+              <p className="text-sm text-gray-500">AI for farmer dignity — agent-first, farmer-free UX</p>
+            </div>
+          </div>
+          <nav className="flex items-center gap-3">
+            <button onClick={() => setRoute('landing')} className="px-3 py-2 rounded-md">Home</button>
+            <button onClick={() => setRoute('agent')} className="px-3 py-2 rounded-md">Agent App</button>
+            <button onClick={() => setRoute('farmerReport')} className="px-3 py-2 rounded-md">Farmer Report</button>
+            <button onClick={() => setRoute('dashboard')} className="px-3 py-2 rounded-md bg-green-600 text-white rounded-md">Dashboard</button>
+          </nav>
+        </header>
+
+        <main className="p-6">
+          {route === 'landing' && (
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-6 rounded-xl border">
+                <h2 className="text-2xl font-bold mb-3">Agent-first, Farmer-friendly</h2>
+                <p className="text-gray-600 mb-4">KrishiVerse AI puts field agents at the center: collect data, get AI insights, deliver voice reports to farmers in local languages.</p>
+                <ul className="list-disc pl-5 text-gray-700 space-y-2">
+                  <li>AI soil test from camera or low-cost kit</li>
+                  <li>Crop disease detection from leaf images</li>
+                  <li>Guaranteed minimum income calculations</li>
+                  <li>Equipment booking & insurance management</li>
+                </ul>
+                <div className="mt-6">
+                  <button onClick={() => setRoute('agent')} className="px-4 py-2 bg-green-600 text-white rounded-md">Start as Agent</button>
+                </div>
+              </div>
+
+              <div className="p-6 rounded-xl border bg-green-50">
+                <h3 className="text-xl font-semibold mb-2">Quick Metrics (Mock)</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="p-4 bg-white rounded shadow">
+                    <div className="text-sm text-gray-500">Farmers onboard</div>
+                    <div className="text-2xl font-bold">1,000</div>
+                  </div>
+                  <div className="p-4 bg-white rounded shadow">
+                    <div className="text-sm text-gray-500">Monthly Crop Volume</div>
+                    <div className="text-2xl font-bold">250 T</div>
+                  </div>
+                  <div className="p-4 bg-white rounded shadow">
+                    <div className="text-sm text-gray-500">Insurance Fund</div>
+                    <div className="text-2xl font-bold">₹1.2 Cr</div>
+                  </div>
+                  <div className="p-4 bg-white rounded shadow">
+                    <div className="text-sm text-gray-500">Equipment Fleet</div>
+                    <div className="text-2xl font-bold">12 Units</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {route === 'agent' && (
+            <section>
+              <h2 className="text-xl font-bold mb-4">Agent App — Collect Data</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-4 border rounded-lg">
+                  <h4 className="font-semibold mb-2">Capture Soil Photo</h4>
+                  <div className="h-48 rounded bg-gray-100 flex items-center justify-center text-gray-400">[Camera view placeholder]</div>
+                  <div className="mt-3 flex gap-2">
+                    <button className="px-3 py-2 rounded bg-blue-600 text-white">Upload</button>
+                    <button className="px-3 py-2 rounded border">Use Soil Kit</button>
+                  </div>
+                </div>
+
+                <div className="p-4 border rounded-lg">
+                  <h4 className="font-semibold mb-2">Capture Leaf / Crop</h4>
+                  <div className="h-48 rounded bg-gray-100 flex items-center justify-center text-gray-400">[Camera view placeholder]</div>
+                  <div className="mt-3 flex gap-2">
+                    <button className="px-3 py-2 rounded bg-blue-600 text-white">Scan</button>
+                    <button className="px-3 py-2 rounded border">Voice Note</button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 p-4 border rounded-lg">
+                <h4 className="font-semibold mb-2">Nearby Farmers (sample)</h4>
+                <ul className="space-y-2">
+                  {farmers.map(f => (
+                    <li key={f.id} className="flex items-center justify-between bg-white p-3 rounded shadow">
+                      <div>
+                        <div className="font-semibold">{f.name}</div>
+                        <div className="text-sm text-gray-500">{f.village} • {f.crop}</div>
+                      </div>
+                      <div className="text-sm text-gray-700">Status: <span className={`font-bold ${f.status==='Healthy'?'text-green-600':'text-yellow-700'}`}>{f.status}</span></div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {route === 'farmerReport' && (
+            <section>
+              <h2 className="text-xl font-bold mb-4">Farmer Voice Report (Sample)</h2>
+              <div className="p-4 bg-white rounded shadow">
+                <p className="text-gray-700 mb-3">Hello Shivaji-ji, your soil has low nitrogen. Please apply 25kg DAP per acre in the next 7 days. Pest risk is low. Expected yield next season: 8% higher than last year.</p>
+                <div className="flex gap-3">
+                  <button className="px-4 py-2 bg-green-600 text-white rounded">Call Farmer (Marathi)</button>
+                  <button className="px-4 py-2 border rounded">Download PDF</button>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {route === 'dashboard' && (
+            <section>
+              <h2 className="text-xl font-bold mb-4">Company Dashboard</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="p-4 bg-white rounded shadow">
+                  <div className="text-sm text-gray-500">Monthly Revenue</div>
+                  <div className="text-2xl font-bold">₹12.4 Cr</div>
+                </div>
+                <div className="p-4 bg-white rounded shadow">
+                  <div className="text-sm text-gray-500">Farmers Onboard</div>
+                  <div className="text-2xl font-bold">1,000</div>
+                </div>
+                <div className="p-4 bg-white rounded shadow">
+                  <div className="text-sm text-gray-500">Insurance Fund</div>
+                  <div className="text-2xl font-bold">₹1.2 Cr</div>
+                </div>
+              </div>
+
+              <div className="p-4 bg-white rounded shadow mb-6">
+                <h4 className="font-semibold mb-2">Active Orders & Logistics</h4>
+                <table className="w-full text-left text-sm">
+                  <thead className="text-gray-500">
+                    <tr><th>Order</th><th>From</th><th>To</th><th>Qty</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t"><td>#2012</td><td>Muldhara</td><td>Pune Market</td><td>2.5 T</td><td className="text-green-600">In Transit</td></tr>
+                    <tr className="border-t"><td>#2013</td><td>Wadgaon</td><td>Nagpur Vendor</td><td>1.2 T</td><td className="text-yellow-600">Awaiting Pickup</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="p-4 bg-white rounded shadow">
+                <h4 className="font-semibold mb-2">Top Farmers</h4>
+                <ol className="list-decimal pl-5 text-sm">
+                  {farmers.map(f => <li key={f.id} className="mb-1">{f.name} — {f.crop} ({f.village})</li>)}
+                </ol>
+              </div>
+            </section>
+          )}
+        </main>
+
+        <footer className="p-5 border-t text-sm text-gray-500">
+          KrishiVerse AI • Prototype • Built for pilot planning
+        </footer>
+      </div>
+    </div>
+  );
+}
